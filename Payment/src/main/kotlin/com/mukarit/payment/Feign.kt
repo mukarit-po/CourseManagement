@@ -17,8 +17,8 @@ interface UserFeignClient{
 
 @FeignClient("course")
 interface CourseFeignClient{
-    @GetMapping
-    fun getById(id: Long): CourseDto
+    @GetMapping("/getById/{id}")
+    fun getById(@PathVariable id: Long): CourseDto
 
     @PostMapping("/buy")
     fun buy(@RequestBody buyDto: BuyCourseRequest): CourseDto?

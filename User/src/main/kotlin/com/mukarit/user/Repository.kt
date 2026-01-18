@@ -45,7 +45,5 @@ class BaseRepositoryImpl<T : BaseEntity>(
 
 @Repository
 interface UserRepository : BaseRepository<User>{
-    fun create(user: User): User
-    fun update(id: Long, user: User): User
     fun findByPhoneNum(phoneNum: String): User?
 }

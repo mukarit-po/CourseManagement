@@ -13,7 +13,7 @@ interface CourseService {
 
 @Service
 class CourseServiceImpl(private val repository: CourseRepository): CourseService {
-    override fun getAll(): List<Course> = repository.getAll()
+    override fun getAll(): List<Course> = repository.findAllNotDeleted()
 
     override fun getById(id: Long): Course? = repository.findByIdAndDeletedFalse(id)
 

@@ -45,6 +45,5 @@ class BaseRepositoryImpl<T : BaseEntity>(
 
 @Repository
 interface CourseRepository : BaseRepository<Course>{
-    fun getAll(): List<Course>
     fun findByUserId(userId: Long): List<Course>
 }
